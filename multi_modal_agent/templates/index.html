@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>增强版多模态客服系统</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>增强版多模态客服系统</h1>
+<form method="POST" enctype="multipart/form-data">
+    <label>选择输入类型：</label>
+    <select name="input_type" id="input_type" onchange="toggleInput()">
+        <option value="text">文本</option>
+        <option value="image">图片</option>
+    </select>
+    <div id="text_input">
+        <textarea name="user_input" rows="4" cols="50" placeholder="请输入问题..."></textarea>
+    </div>
+    <div id="image_input" style="display:none;">
+        <input type="file" name="file" accept="image/*">
+    </div>
+    <br>
+    <button type="submit">提交</button>
+</form>
+
+<h2>历史记录（最近10条）：</h2>
+<div id="history">
+{% for ticket in history %}
+<div class="ticket">
+<p><b>用户:</b> {{ ticket['user_input'] }}</p>
+<p><b>AI 回复:</b> {{ ticket['response'] }}</p>
+<p><b>状态:</b> {{ ticket['status'] }}</p>
+</div>
+{% endfor %}
+</div>
+
+<script>
+function toggleInput(){
+    var type = document.getElementById("input_type").value;
+    document.getElementById("text_input").style.display = type=="text"?"block":"none";
+    document.getElementById("image_input").style.display = type=="image"?"block":"none";
+}
+</script>
+</body>
+</html>

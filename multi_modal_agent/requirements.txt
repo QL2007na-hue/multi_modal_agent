@@ -1,0 +1,9 @@
+Flask
+transformers
+torch
+langchain
+openai
+faiss-cpu
+pillow
+pytesseract
+pandas
